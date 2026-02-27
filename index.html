@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marq Pricing — Draft v1</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #ffffff;
+      color: #212121;
+    }
+
+    /* ── Nav ── */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #ffffff;
+      border-bottom: 1px solid #e6e6e6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 64px;
+    }
+
+    .nav-logo img {
+      height: 28px;
+      display: block;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-link {
+      font-size: 14px;
+      color: #212121;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .nav-btn {
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.15s ease-out;
+    }
+
+    .nav-btn:hover { opacity: 0.82; }
+
+    .nav-btn-outline {
+      background: transparent;
+      color: #212121;
+      border: 1px solid #C9CCCF;
+    }
+
+    .nav-btn-pink {
+      background: #ed2e73;
+      color: #ffffff;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background: #ffffff;
+      text-align: center;
+      padding: 5rem 2rem 3.5rem;
+    }
+
+    .draft-badge {
+      display: inline-block;
+      background: #fff3cd;
+      color: #856404;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 20px;
+      border: 1px solid #ffc107;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: 52px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: #212121;
+      margin-bottom: 1rem;
+      letter-spacing: -0.5px;
+    }
+
+    .hero h1 span {
+      color: #ed2e73;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #6D7175;
+      max-width: 520px;
+      margin: 0 auto 2rem;
+      line-height: 1.55;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .hero-btn {
+      font-size: 15px;
+      font-weight: 600;
+      padding: 13px 26px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.15s ease-out;
+      text-decoration: none;
+    }
+
+    .hero-btn:hover { opacity: 0.82; }
+    .hero-btn-pink { background: #ed2e73; color: #ffffff; }
+    .hero-btn-outline { background: transparent; color: #212121; border: 1px solid #C9CCCF; }
+
+    /* ── Legend ── */
+    .legend {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem 2rem 0;
+      font-size: 12px;
+      color: #6D7175;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-dot {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .legend-dot.confirmed { color: #ed2e73; }
+    .legend-dot.ai { color: #9b6dff; }
+    .legend-dot.tbd { color: #bbb; }
+
+    /* ── Cards grid — subgrid for vertical alignment ── */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: auto auto auto auto auto auto auto 1fr auto auto auto;
+      column-gap: 16px;
+      row-gap: 0;
+      max-width: 1240px;
+      margin: 2rem auto 0;
+      padding: 0 2rem 4rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #e0e0e0;
+      border-radius: 12px;
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: span 11;
+      transition: box-shadow 0.15s ease-out;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      box-shadow: 0px 4px 24px rgba(0,0,0,0.10);
+    }
+
+    .card.featured {
+      border: 2px solid #ed2e73;
+      box-shadow: 0px 4px 20px rgba(237,46,115,0.12);
+    }
+
+    .card-header {
+      background: #f9f9f9;
+      padding: 24px 24px 0;
+      border-bottom: none;
+    }
+
+    .card.featured .card-header {
+      background: #fff5f8;
+    }
+
+    /* ── Padding for card sections ── */
+    .card > * {
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+
+    .card-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #ed2e73;
+      padding-top: 24px;
+      padding-bottom: 6px;
+      background: #f9f9f9;
+    }
+
+    .card.featured .card-label {
+      background: #fff5f8;
+    }
+
+    .card-name {
+      font-size: 19px;
+      font-weight: 700;
+      color: #212121;
+      padding-bottom: 6px;
+      line-height: 1.25;
+      background: #f9f9f9;
+    }
+
+    .card.featured .card-name {
+      background: #fff5f8;
+    }
+
+    .card-tagline {
+      font-size: 13px;
+      font-style: italic;
+      color: #6D7175;
+      padding-bottom: 16px;
+      line-height: 1.4;
+      background: #f9f9f9;
+      border-bottom: 1px solid #e6e6e6;
+    }
+
+    .card.featured .card-tagline {
+      background: #fff5f8;
+      border-bottom-color: #f5c6d8;
+    }
+
+    .card-oneliner {
+      font-size: 13px;
+      font-weight: 500;
+      color: #444;
+      line-height: 1.5;
+      padding-bottom: 12px;
+      padding-top: 14px;
+    }
+
+    .card-audience {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #9b9b9b;
+      padding-top: 4px;
+      padding-bottom: 4px;
+    }
+
+    .card-audience-desc {
+      font-size: 12px;
+      color: #6D7175;
+      line-height: 1.5;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .card-themes-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #9b9b9b;
+      padding-bottom: 8px;
+      padding-top: 14px;
+    }
+
+    .card-themes {
+      list-style: none;
+      padding-bottom: 16px;
+      align-self: start;
+    }
+
+    .card-themes li {
+      font-size: 13px;
+      color: #212121;
+      line-height: 1.5;
+      padding: 3px 24px 3px 42px;
+      position: relative;
+    }
+
+    .card-themes li::before {
+      content: "✓";
+      position: absolute;
+      left: 24px;
+      color: #ed2e73;
+      font-size: 12px;
+      font-weight: 700;
+      top: 4px;
+    }
+
+    .card-themes li.tbd::before {
+      content: "?";
+      color: #bbb;
+    }
+
+    .card-themes li.tbd {
+      color: #bbb;
+      font-style: italic;
+    }
+
+    .card-themes li.ai::before {
+      content: "✦";
+      color: #9b6dff;
+      font-size: 11px;
+      top: 5px;
+    }
+
+    .card-themes li.ai {
+      color: #6D7175;
+      font-style: italic;
+    }
+
+    /* ── CTA button ── */
+    .cta-btn {
+      display: block;
+      text-align: center;
+      padding: 13px 20px;
+      margin: 0 24px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: opacity 0.15s ease-out;
+      align-self: end;
+    }
+
+    .cta-btn:hover { opacity: 0.82; }
+
+    .cta-primary {
+      background: #ed2e73;
+      color: #ffffff;
+    }
+
+    .cta-secondary {
+      background: #212121;
+      color: #ffffff;
+    }
+
+    .cta-outline {
+      background: transparent;
+      color: #212121;
+      border: 1px solid #C9CCCF;
+    }
+
+    /* ── Upgrade nudge ── */
+    .upgrade-nudge {
+      font-size: 12px;
+      color: #9b9b9b;
+      text-align: center;
+      line-height: 1.4;
+      padding-top: 10px;
+      padding-bottom: 20px;
+    }
+
+    .upgrade-nudge strong {
+      color: #212121;
+    }
+
+    .nudge-placeholder {
+      padding-bottom: 20px;
+    }
+
+    /* ── Add-on callout ── */
+    .addon-wrapper {
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+
+    .addon-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #9b9b9b;
+      padding: 10px 0 4px;
+      border-top: 1px dashed #e6e6e6;
+    }
+
+    .addon-item {
+      font-size: 12px;
+      color: #9b9b9b;
+      font-style: italic;
+      padding: 0 0 14px;
+      line-height: 1.4;
+    }
+
+    /* ── Footer ── */
+    .page-footer {
+      background: #f6f6f7;
+      border-top: 1px solid #e6e6e6;
+      text-align: center;
+      padding: 2rem;
+      font-size: 12px;
+      color: #9b9b9b;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 960px) {
+      .pricing-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: none;
+      }
+      .card {
+        display: flex;
+        flex-direction: column;
+        grid-row: auto;
+      }
+      .card-themes { flex: 1; }
+      .hero h1 { font-size: 36px; }
+    }
+
+    @media (max-width: 560px) {
+      .pricing-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 28px; }
+      .hero-ctas { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav class="nav">
+    <a class="nav-logo" href="#">
+      <img src="https://www.marq.com/wp-content/uploads/2025/12/marq-logo-1.svg" alt="Marq" />
+    </a>
+    <div class="nav-right">
+      <a class="nav-link" href="#">Log in</a>
+      <a class="nav-btn nav-btn-outline" href="#">Get a demo</a>
+      <a class="nav-btn nav-btn-pink" href="#">Try for free</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="draft-badge">Draft v1 — Internal Review Only</div>
+    <h1>Plans for every<br>business and <span>team.</span></h1>
+    <p>Every plan delivers the Content Factory experience. Upgrade when your team grows — or your usage does.</p>
+    <div class="hero-ctas">
+      <a class="hero-btn hero-btn-pink" href="#">Try for free</a>
+      <a class="hero-btn hero-btn-outline" href="#">Get a demo</a>
+    </div>
+  </div>
+
+  <!-- Legend -->
+  <div class="legend">
+    <div class="legend-item"><span class="legend-dot confirmed">✓</span> Confirmed feature</div>
+    <div class="legend-item"><span class="legend-dot ai">✦</span> Coming / unclassified</div>
+    <div class="legend-item"><span class="legend-dot tbd">?</span> TBD — pending #4 lock</div>
+  </div>
+
+  <!-- Pricing Cards -->
+  <div class="pricing-grid">
+
+    <!-- Starter -->
+    <div class="card">
+      <div class="card-label">Starter</div>
+      <div class="card-name">Brand on-demand.</div>
+      <div class="card-tagline">"On-brand content creation, every time, without designer dependency."</div>
+      <div class="card-oneliner">For individuals who need to move fast without breaking the brand.</div>
+      <div class="card-audience">Best for</div>
+      <div class="card-audience-desc">Solo marketers, small teams, individuals getting started with templated content.</div>
+      <div class="card-themes-label">Features</div>
+      <ul class="card-themes">
+        <li>Core editor (drag & drop)</li>
+        <li>Brand assets</li>
+        <li>Custom fonts & styles</li>
+        <li>Template library</li>
+        <li>Custom brand templates</li>
+        <li>Print & ship</li>
+        <li>Social posting</li>
+        <li>Web publishing</li>
+        <li>Stock photos & icons</li>
+        <li>GIF support</li>
+        <li>QR codes (branded)</li>
+        <li>InDesign import</li>
+        <li>Project export</li>
+        <li>Basic analytics</li>
+        <li>Template locking</li>
+        <li>Collaboration (comments, live chat)</li>
+        <li class="ai">Brand Guardian</li>
+        <li class="ai">Brand OS (brand-safe generative AI)</li>
+        <li class="ai">Video Templating (Beta)</li>
+      </ul>
+      <div class="addon-wrapper"></div>
+      <button class="cta-btn cta-primary">Start free trial</button>
+      <div class="upgrade-nudge">Team growing? <strong>Upgrade to Business →</strong></div>
+    </div>
+
+    <!-- Business -->
+    <div class="card featured">
+      <div class="card-label">Business</div>
+      <div class="card-name">One brand, across the whole team.</div>
+      <div class="card-tagline">"Team-wide on-brand content creation with centralized control."</div>
+      <div class="card-oneliner">For marketing teams that need speed and brand control at the same time.</div>
+      <div class="card-audience">Best for</div>
+      <div class="card-audience-desc">Marketing teams, brand managers coordinating multiple content creators.</div>
+      <div class="card-themes-label">Everything in Starter, plus</div>
+      <ul class="card-themes">
+        <li>Shared asset libraries</li>
+        <li>Team libraries & pooled credits</li>
+        <li>Approval workflows</li>
+        <li>Print locking</li>
+        <li>Template-image locking</li>
+        <li>Custom smart fields (limited)</li>
+        <li>Brand smart fields</li>
+        <li class="ai">AI Market (brand-safe workflow automation)</li>
+      </ul>
+      <div class="addon-wrapper"></div>
+      <button class="cta-btn cta-primary">Start free trial</button>
+      <div class="upgrade-nudge">Need to prove ROI? <strong>Upgrade to Scale →</strong></div>
+    </div>
+
+    <!-- Scale -->
+    <div class="card">
+      <div class="card-label">Scale</div>
+      <div class="card-name">Create, distribute, and measure — at scale.</div>
+      <div class="card-tagline">"Content creation, distribution, and performance measurement in one platform."</div>
+      <div class="card-oneliner">For revenue-focused teams that need to know what content is actually working.</div>
+      <div class="card-audience">Best for</div>
+      <div class="card-audience-desc">Revenue-focused marketing teams, sales enablement leaders, content operations leads.</div>
+      <div class="card-themes-label">Everything in Business, plus</div>
+      <ul class="card-themes">
+        <li>Multiple brand kits</li>
+        <li>Full data datasets & smart fields</li>
+        <li>Digital Salesrooms</li>
+        <li>Dedicated Customer Success Manager</li>
+        <li class="tbd">Advanced Analytics (TBD — pending #4 lock)</li>
+        <li class="tbd">Engagement Analytics (TBD — pending #4 lock)</li>
+        <li class="tbd">DAM / CRM integrations (TBD — pending #4 lock)</li>
+        <li class="ai">AI Reporting Assistant</li>
+      </ul>
+      <div class="addon-wrapper"></div>
+      <button class="cta-btn cta-secondary">Talk to Sales</button>
+      <div class="upgrade-nudge">Need enterprise security? <strong>Upgrade to Enterprise →</strong></div>
+    </div>
+
+    <!-- Enterprise -->
+    <div class="card">
+      <div class="card-label">Enterprise</div>
+      <div class="card-name">The brand operating system for the enterprise.</div>
+      <div class="card-tagline">"Enterprise-grade brand governance across teams, markets, and channels."</div>
+      <div class="card-oneliner">For organizations that need brand governance at the scale of the whole company.</div>
+      <div class="card-audience">Best for</div>
+      <div class="card-audience-desc">Enterprise brand, IT, and compliance teams. Multi-brand, multi-market organizations.</div>
+      <div class="card-themes-label">Everything in Scale, plus</div>
+      <ul class="card-themes">
+        <li>SSO / SAML / SCIM</li>
+        <li>Audit logs</li>
+        <li>MSA & invoicing</li>
+        <li>Unlimited seats</li>
+        <li>Professional services</li>
+        <li class="tbd">Support SLA tiers (TBD — pending #4 lock)</li>
+      </ul>
+      <div class="addon-wrapper">
+        <div class="addon-label">Add-on available</div>
+        <div class="addon-item">Advanced Video — personalized, scalable video communications across customer journeys</div>
+      </div>
+      <button class="cta-btn cta-outline">Contact Sales</button>
+      <div class="nudge-placeholder"></div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="page-footer">
+    Draft v1 &nbsp;·&nbsp; Decision #5 &nbsp;·&nbsp; Captain: Steven Loewy &nbsp;·&nbsp; Pending lock of Decision #4 (Features per SKU)
+  </div>
+
+</body>
+</html>
